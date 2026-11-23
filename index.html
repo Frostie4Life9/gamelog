@@ -1037,23 +1037,23 @@ details.hx-score{position:static}
   .gcats-note{margin:14px 0 0;padding-top:0;border-top:0}
 }
 </style>
-<!-- suite:css v10 · shared by Kitchen, Grocery, Lift, DishLog, Protocol, Rail, Game Log, Playback — edit tools/suite.py in the kitchen repo, not here -->
+<!-- suite:css v11 · shared by Kitchen, Grocery, Lift, DishLog, Protocol, Rail, Game Log, Playback — edit tools/suite.py in the kitchen repo, not here -->
 <style id="suite-css">
 /* App colors come from each app's home-screen icon, so the bar, the icon and
    the page all agree. The tab for every app carries its own color, so the
    whole set reads as one color-coded system wherever you are in it. */
 .sx-bar{
-  --sx-kitchen:#7A2E1E; --sx-grocery:#2D5840; --sx-lift:#A8522B; --sx-dishlog:#6A2347; --sx-protocol:#1E3550; --sx-rail:#3A2A63; --sx-gamelog:#242B5C; --sx-playback:#124C50;
+  --sx-kitchen:#7A2E1E; --sx-grocery:#2D5840; --sx-lift:#A8522B; --sx-dishlog:#6A2347; --sx-protocol:#1E3550; --sx-rail:#3A2A63; --sx-gamelog:#242B5C; --sx-playback:#7B2482;
   --sx-on:#FFF8EF;
   --sx-paper:#FAF6F0; --sx-ink:#1F1A14; --sx-dim:#7D7262; --sx-line:#DDD3C2; --sx-hover:#EFE7DA;
 }
 @media (prefers-color-scheme:dark){ .sx-bar:not(.sx-light){
-  --sx-kitchen:#E8987C; --sx-grocery:#7CC39A; --sx-lift:#EE9C66; --sx-dishlog:#DD8DB2; --sx-protocol:#5FE6B0; --sx-rail:#B9A6F2; --sx-gamelog:#F5B63F; --sx-playback:#6FD3C6;
+  --sx-kitchen:#E8987C; --sx-grocery:#7CC39A; --sx-lift:#EE9C66; --sx-dishlog:#DD8DB2; --sx-protocol:#5FE6B0; --sx-rail:#B9A6F2; --sx-gamelog:#F5B63F; --sx-playback:#E58AE8;
   --sx-on:#15120E;
   --sx-paper:#17140F; --sx-ink:#F1EADF; --sx-dim:#A0947F; --sx-line:#3B342B; --sx-hover:#2A251E;
 }}
 .sx-bar.sx-dark{
-  --sx-kitchen:#E8987C; --sx-grocery:#7CC39A; --sx-lift:#EE9C66; --sx-dishlog:#DD8DB2; --sx-protocol:#5FE6B0; --sx-rail:#B9A6F2; --sx-gamelog:#F5B63F; --sx-playback:#6FD3C6;
+  --sx-kitchen:#E8987C; --sx-grocery:#7CC39A; --sx-lift:#EE9C66; --sx-dishlog:#DD8DB2; --sx-protocol:#5FE6B0; --sx-rail:#B9A6F2; --sx-gamelog:#F5B63F; --sx-playback:#E58AE8;
   --sx-on:#15120E;
 }
 /* layout tokens every app's own layout lines up with. No width cap: on a
@@ -1103,7 +1103,8 @@ details.hx-score{position:static}
 .sx-t[aria-current="page"]{background:var(--c);border-color:var(--c);color:var(--sx-on)}
 .sx-t[aria-current="page"] svg{color:inherit}
 @media (min-width:900px){
-  .sx-bar{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--sx-paper) 97%,transparent)}
+  .sx-bar{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--sx-paper) 88%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
   .sx-in{min-height:var(--sx-barh)}
   .sx-tabs{display:flex;gap:6px;margin-left:auto;flex:0 1 auto;min-width:0}
   .sx-gbtn,.sx-menu{display:none!important}
@@ -1230,7 +1231,7 @@ details.hx-score{position:static}
     <a class="sx-cell" style="--c:var(--sx-protocol)" href="https://frostie4life9.github.io/daily_schedule/"><img src="https://frostie4life9.github.io/daily_schedule/apple-touch-icon.png?v=20261017p" alt="" width="54" height="54" decoding="async"><b>Protocol</b></a>
     <a class="sx-cell" style="--c:var(--sx-rail)" href="https://frostie4life9.github.io/the-rail/"><img src="https://frostie4life9.github.io/the-rail/icons/rail-180.png?v=1" alt="" width="54" height="54" decoding="async"><b>Rail</b></a>
     <a class="sx-cell" style="--c:var(--sx-gamelog)" href="./" aria-current="page"><img src="apple-touch-icon.png?v=20261021a" alt="" width="54" height="54" decoding="async"><b>Game Log</b></a>
-    <a class="sx-cell" style="--c:var(--sx-playback)" href="https://frostie4life9.github.io/playback/"><img src="https://frostie4life9.github.io/playback/apple-touch-icon.png?v=20261021a" alt="" width="54" height="54" decoding="async"><b>Playback</b></a>
+    <a class="sx-cell" style="--c:var(--sx-playback)" href="https://frostie4life9.github.io/playback/"><img src="https://frostie4life9.github.io/playback/apple-touch-icon.png?v=20261123h" alt="" width="54" height="54" decoding="async"><b>Playback</b></a>
 </div></div>
 <div class="sx-ideas" id="sx-ideas" hidden><div class="sx-ipop" role="dialog" aria-label="Ideas">
   <div class="sx-ih"><b>Ideas</b><span class="sx-ist" id="sx-ist" role="status" aria-live="polite"></span></div>
@@ -1570,6 +1571,7 @@ details.hx-score{position:static}
    bar reads the first v:'...' in the live file, so this list must stay the
    first place that pattern appears. */
 const CHANGELOG=[
+  {v:'2026.11.23-a', note:'APP BAR: Playback\u2019s tile in the app bar shows its new icon and orchid color.'},
   {v:'2026.11.16-b', note:'THE REST OF THE REDESIGN: one top bar replaces the left rail. Continue, Library and Game Mode sit beside the app name, sync status is on the right, and your other apps are behind the grid button. GAME PAGE: the cover and the ten rating boxes are gone from the top. Your finish line (tap its name to change it), achievements and your score now sit in the hero as large numbers; Score it opens a 1 to 10 picker. What\u2019s new is a tab of its own. GOALS: categories run down the left with done / total for each, and search, Show, Region, Missables only and Catch-up tools share one row. LIBRARY: My games and Wishlist are tabs, search, Status and Sort share one row, the three add buttons are one Add game menu, and covers are larger. Buttons, fields and cards now share one set of corner sizes and text sizes. Phones keep the bottom tab bar.'},
   {v:'2026.11.16-a', note:'CONTINUE, REDESIGNED: the Continue screen now uses the full width in two columns. Your next step leads on the left in large type, with where you were and the next few main goals under it. On the right: your finish line and rating, a short Don\u2019t miss list, and a What\u2019s left list with one line per category (tap one to open the game). Missables are no longer listed twice. On a phone it stacks into one column.'},
   {v:'2026.11.13-a', note:'ART STAYS CURRENT: a Refresh art button under a game\u2019s Details (Review tab) asks Steam again for that one game\u2019s cover, hero and logo, and tells you if anything changed. The Worker also re-checks a game\u2019s art on its own when Steam posts new news for a game you\u2019ve played in the last 90 days, at most once a day per game, and the app takes the new art on the next Steam sync. Art you set yourself is left alone. Needs the updated Worker (it auto-deploys from GitHub).'},
